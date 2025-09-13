@@ -1,0 +1,116 @@
+<!-- templates/index.tmpl -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NoJS Doom</title>
+</head>
+<link href="https://fonts.cdnfonts.com/css/amazdoom" rel="stylesheet">
+<style>
+    body{
+        font-family: 'AmazDooMLeft2', sans-serif;
+        margin: 0;
+        overflow: hidden;
+    }
+    img {
+        width: 100vw;
+        height: 100vh;
+    }
+    #overlay {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 10;
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+    #overlay h2 {
+        text-align: center;
+        font-size: 48px;
+        margin-bottom: 20px;
+        background: #0E00CF;
+        background: linear-gradient(to bottom, #0E00CF 0%, #ffff33ff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 5px rgba(0,0,0,0.5);
+    }
+
+    .controls {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-bottom: 20px;
+    }
+
+    .arrow-keys, .wasd-keys {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    .arrow-keys a, 
+    .wasd-keys a, 
+    .extra-keys a {
+        background: #222;
+        border: 2px solid #555;
+        color: #fff;
+        padding: 10px 18px;
+        margin: 5px;
+        border-radius: 6px;
+        font-size: 25px;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+        user-select: none;
+    }
+
+    .arrow-keys a:hover, 
+    .wasd-keys a:hover, 
+    .extra-keys a:hover {
+        background: #ff000042;
+        border-color: #ff000042;
+        box-shadow: 0 0 10px #ff000042;
+    }
+
+    .extra-keys {
+        margin-top: 15px;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+</style>
+<body>
+    {{.frame}}
+    <div id="overlay">
+        <h2><a href="https://github.com/strainxx/nojs-doom">NoJS Doom</a></h2>
+        <div class="controls">
+            <div class="arrow-keys">
+                <a href="/?btn=uarrow">↑</a>
+                <div>
+                    <a href="/?btn=larrow">←</a>
+                    <a href="/?btn=darrow">↓</a>
+                    <a href="/?btn=rarrow">→</a>
+                </div>
+            </div>
+            <div class="wasd-keys">
+                <a href="/?btn=w">W</a>
+                <div>
+                    <a href="/?btn=a">A</a>
+                    <a href="/?btn=s">S</a>
+                    <a href="/?btn=d">D</a>
+                </div>
+            </div>
+        </div>
+        <div class="extra-keys">
+            <a href="/?btn=space">Space</a>
+            <a href="/?btn=esc">Esc</a>
+            <a href="/?btn=enter">Enter</a>
+        </div>
+        <div class="extra-keys">
+            <a href="/?btn=lmb">LMB</a>
+            <a href="/?btn=rmb">RMB</a>
+    </div>
+</body>
+</html>
